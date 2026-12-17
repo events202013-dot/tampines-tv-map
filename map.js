@@ -158,8 +158,8 @@ function drawMap(){
   <g id="hl"></g></g>`;
  tags(); mark(true);
 }
-/* a void: an opening in the floor */
-function hole([x,y,w,h]){return`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#A79CB8" stroke-width="3"/><path d="M${x+8},${y+8}H${x+w-8}" stroke="#7F7395" stroke-width="5" opacity=".6"/><text class="w" x="${x+w/2}" y="${y+h/2+9}" data-max="${w-30}" style="font-size:${h>100?34:25}px;fill:${INK}">${esc(SCREEN[lang].empty)}</text></g>`}
+/* a void: an opening in the floor, drawn as a plain grey shape with no word */
+function hole([x,y,w,h]){return`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#A79CB8" stroke-width="3"/><path d="M${x+8},${y+8}H${x+w-8}" stroke="#7F7395" stroke-width="5" opacity=".6"/></g>`}
 /* a zone sign on two lines, for the narrow spot */
 const twoLines=t=>{if(!t.includes(' '))return t.slice(0,4)+'\n'+t.slice(4);const w=t.split(' ');let b=t,n=99;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),c=w.slice(i).join(' '),l=Math.max(a.length,c.length);if(l<n){n=l;b=a+'\n'+c}}return b};
 function booth(id){const m=MAP[id],b=BOOTHS[id][lang],[k,x,y,s]=m.i;
