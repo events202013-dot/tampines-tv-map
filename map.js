@@ -41,6 +41,12 @@ chess:`${sh(60,8)}${bot(30,-28,.74,'#FFD35C','#EFA63C')}<path d="M-50,-30H50L64,
  <g transform="translate(44 -2) scale(.62)"><path d="M-12,-12C-5,-24 -6,-32 -6,-38H6C6,-32 5,-24 12,-12Z" fill="#FF7F8F"/><circle cy="-47" r="11.5" fill="#FF7F8F"/><rect x="-16" y="-13" width="32" height="12" rx="5" fill="#E5286B"/></g>`,
 photo:`${sh(56,8)}<g transform="translate(26 -22) rotate(8)"><rect x="-27" y="-34" width="54" height="60" rx="3" fill="#fff"/><rect x="-21" y="-28" width="42" height="38" fill="#FFE3A3" stroke-width="2"/>${flower(0,-9,15,'#E5286B','#7B1440')}</g><g transform="translate(-10 -58)"><path d="M-20,-34h26l7,12h-40z" fill="#7B5AA6"/><rect x="-48" y="-25" width="92" height="60" rx="11" fill="#FF7F8F"/><path d="M-48,16H44V24a11 11 0 0 1 -11 11H-37a11 11 0 0 1 -11 -11z" fill="#E5286B" stroke="none"/><rect x="-48" y="-25" width="92" height="60" rx="11" fill="none"/><circle cx="-4" cy="6" r="24" fill="#FFF8EF"/><circle cx="-4" cy="6" r="16" fill="#4A1D6B"/><path d="M-13,2A11 11 0 0 1 -4,-5" stroke="#A8F0FF" stroke-width="4" fill="none"/><rect x="25" y="-17" width="12" height="9" rx="3" fill="#FFD35C" stroke-width="2.500"/></g>${star(44,-88,13,'#FFD35C')}${star(60,-66,7,'#fff')}${star(-58,-96,8,'#fff')}`
 };
+ICON.courses=`${sh(50,8)}<path d="M-34,0L-28,-30M34,0L28,-30" stroke-width="5" fill="none"/><rect x="-46" y="-118" width="92" height="90" rx="6" fill="#B5713F"/><rect x="-39" y="-111" width="78" height="76" rx="3" fill="#FFE9C7" stroke-width="2.500"/>
+ <g transform="translate(-20 -92) rotate(-6)"><rect x="-14" y="-12" width="28" height="24" rx="2" fill="#8FD8F7" stroke-width="2"/><path d="M-8,-3H8M-8,4H4" stroke-width="2"/></g><circle cx="-20" cy="-104" r="3.500" fill="#E5286B" stroke-width="1.500"/>
+ <g transform="translate(19 -91) rotate(5)"><rect x="-14" y="-12" width="28" height="24" rx="2" fill="#B4E6C0" stroke-width="2"/><circle cx="-5" cy="0" r="4.500" fill="#FFD35C" stroke-width="1.500"/><circle cx="5" cy="0" r="4.500" fill="#FF9DB8" stroke-width="1.500"/></g><circle cx="19" cy="-103" r="3.500" fill="#2F7FC1" stroke-width="1.500"/>
+ <g transform="translate(0 -55)"><path d="M0,10C-14,0 -20,-7 -20,-14a9.500 9.500 0 0 1 20,-4a9.500 9.500 0 0 1 20,4C20,-7 14,0 0,10Z" fill="#E5286B" stroke-width="2.500"/></g>`;
+/* Information & Registration: the clipboard with an "i" badge */
+ICON.inforeg=`${ICON.register}<g transform="translate(34 -112)"><circle r="20" fill="#2F7FC1" stroke-width="3"/><circle cy="-9" r="3.500" fill="#fff" stroke="none"/><path d="M0,-2V11" stroke="#fff" stroke-width="6"/></g>`;
 const HAND=`<path d="M-5,2V-13a4.500 4.500 0 0 1 9 0V-3l9,2.200q5.500,1.600 4.700,7l-1.600,8q-1,4.800 -6,4.800h-8q-3.500,0 -5.500,-3l-7.600,-10q-2.400,-3.600 .400,-5.400q2.600,-1.400 5.600,1.400z"/>`;
 /* ---------- Where things stand on the map (from the floor plan) ---------- */
 const ZONE={ // tint = floor, mat = booth, band = sign and labels
@@ -49,20 +55,20 @@ roots:{tint:'#E1F6E5',mat:'#B4E6C0',band:'#1D7348'},
 wishes:{tint:'#DEF3FD',mat:'#AFE1F8',band:'#14639A'},
 bloom:{tint:'#F0E6FE',mat:'#D8C4F9',band:'#6531B4'}};
 const AREAS=[ // where each zone is on the floor, and where its sign hangs
-['heritage','M130,362H400V868H130Z',265,868],['heritage','M500,436H658V604H500Z',579,606],
+['heritage','M130,362H400V930H130Z',265,930],['heritage','M500,436H658V604H500Z',579,606],
 ['roots','M500,668H940V888H500Z',720,888],['wishes','M938,270H1300V436H938Z',1119,437],
 ['bloom','M734,106H884V590H668V436H734Z',776,591],['bloom','M1060,668H1638V888H1060Z',1349,888]];
 const ZW=[264,168,420,350,206,560]; // widest each zone sign may be
 const PINK='#FBCBDB', A='heritage', R='roots', W='wishes', B='bloom';
 const MAP={
-register:{c:[1654,652,136,220,PINK],i:['register',1718,802,.86],l:[1722,836],t:[1774,664],f:24},
-info:{c:[1668,462,122,126,PINK],i:['info',1729,548,.7],l:[1729,564],t:[1776,470],f:22},
+courses:{c:[1664,452,126,190,PINK],i:['courses',1727,566,.84],l:[1727,604],t:[1778,462],f:19,w:120},
+register:{c:[1654,680,136,192,PINK],i:['inforeg',1718,788,.8],l:[1722,830],t:[1774,690],f:19,w:128},
 redeem:{c:[1450,276,240,146,PINK],i:['gift',1564,372,1.02],l:[1570,397],t:[1674,286]},
 toilet:{c:[510,358,212,48,'#2F5FB3'],i:['wc',552,405,.42],l:[632,383],t:[706,368],wc:1},
 panels:{z:A,c:[512,448,134,134],i:['gallery',579,506,.44],l:[579,543],t:[634,456],f:22,n:3},
-castle:{z:A,c:[142,376,246,232],i:['castle',265,548,.92],l:[265,572],t:[376,386]},
-jenga:{z:A,s:[330,742,58],i:['jenga',330,782,.76],l:[330,818],t:[374,694],f:25},
-five:{z:A,s:[200,742,58],i:['five',199,772,.76],l:[200,818],t:[156,694],f:25},
+castle:{z:A,c:[142,376,246,262],i:['castle',265,572,1.02],l:[265,600],t:[376,386]},
+jenga:{z:A,s:[330,790,64],i:['jenga',330,834,.84],l:[330,872],t:[378,736],f:25},
+five:{z:A,s:[200,790,64],i:['five',199,822,.84],l:[200,872],t:[152,736],f:25},
 badge:{z:R,c:[800,680,128,192],i:['badge',859,796,.84],l:[864,836],t:[914,690],f:24},
 glitter:{z:R,c:[512,680,128,192],i:['glitter',575,794,.84],l:[576,836],t:[626,690],f:24},
 ketupat:{z:R,c:[656,680,128,192],i:['ketupat',720,782,.8],l:[720,826],t:[770,690],f:24},
@@ -80,17 +86,17 @@ for(const m of Object.values(MAP)){if(m.z)(m.c||m.s).push(ZONE[m.z].mat)}
 const GROUPS=[A,R,W,B,'services','more'], groupOf=i=>MAP[i].z||(i==='foosball'?'more':'services');
 const FLOOR='M118,352H700V16H1440V250H1802V956H118Z';
 /* open spaces where nobody can walk. The first two sit behind the logo and the QR code on the TV, so only the phone draws them */
-const VOIDS=[[118,16,574,320,1],[1448,16,346,218,1],[938,18,348,50],[130,894,270,54]];
+const VOIDS=[];
 
 const LANGS=['en','zh','ms','ta'], htmlLang=l=>l==='zh'?'zh-Hans':l;
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 /* ---------- walking paths: points on the floor, and which ones connect ---------- */
 const HERE=[1560,612], Y=475, L=646;
 const N={here:HERE,r1:[1410,604],y1:[1410,Y],y2:[1470,449],hw:[1728,447],w0:[1118,Y],g1:[910,Y],g0:[910,L],h2:[1500,L],
- c0:[450,L],c1:[450,500],ct:[450,384],h1:[330,L],h0:[200,L],fe:[1000,L],ex:[1000,710],ra:[1410,L],
- register:[1694,634],info:[1650,556],redeem:[1570,447],toilet:[478,384],panels:[579,L-16],lpanels:[579,L],wishing:[1118,466],obstacle:[910,250],soccer:[776,626],foosball:[1118,486],castle:[414,500],five:[200,664],jenga:[330,664],
+ c0:[450,L],c1:[450,500],ct:[450,384],h1:[330,L+16],h0:[200,L+16],fe:[1000,L],ex:[1000,710],ra:[1410,L],
+ register:[1722,662],rg0:[1644,662],courses:[1648,546],redeem:[1570,447],toilet:[478,384],panels:[579,L-16],lpanels:[579,L],wishing:[1118,466],obstacle:[910,250],soccer:[776,626],foosball:[1118,486],castle:[414,500],five:[200,712],jenga:[330,712],
  glitter:[576,L+16],lglitter:[576,L],ketupat:[720,L+16],lketupat:[720,L],badge:[864,L+16],lbadge:[864,L],chess:[1136,L+16],lchess:[1136,L],xiangqi:[1278,L+16],lxiangqi:[1278,L],tree:[1420,L+16],ltree:[1420,L],photo:[1562,L+16],lphoto:[1562,L],s0:[776,L]};
-const E='here-r1 here-info here-register here-lphoto here-h2 r1-y1 r1-ra y1-y2 y2-redeem redeem-hw y1-w0 w0-wishing w0-foosball w0-g1 g1-obstacle g1-g0 c0-c1 c1-castle c1-ct ct-toilet c0-h1 h1-h0 h1-jenga h0-five c0-lglitter lglitter-lpanels lpanels-lketupat lketupat-s0 s0-soccer s0-lbadge lbadge-g0 g0-fe fe-ex fe-lchess lchess-lxiangqi lxiangqi-ra ra-ltree ltree-h2 h2-lphoto lphoto-register lglitter-glitter lketupat-ketupat lbadge-badge lchess-chess lxiangqi-xiangqi ltree-tree lphoto-photo lpanels-panels'.split(' ').map(e=>e.split('-'));
+const E='here-r1 here-courses here-rg0 rg0-register here-lphoto here-h2 r1-y1 r1-ra y1-y2 y2-redeem redeem-hw y1-w0 w0-wishing w0-foosball w0-g1 g1-obstacle g1-g0 c0-c1 c1-castle c1-ct ct-toilet c0-h1 h1-h0 h1-jenga h0-five c0-lglitter lglitter-lpanels lpanels-lketupat lketupat-s0 s0-soccer s0-lbadge lbadge-g0 g0-fe fe-ex fe-lchess lchess-lxiangqi lxiangqi-ra ra-ltree ltree-h2 h2-lphoto lphoto-register lglitter-glitter lketupat-ketupat lbadge-badge lchess-chess lxiangqi-xiangqi ltree-tree lphoto-photo lpanels-panels'.split(' ').map(e=>e.split('-'));
 const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 /* does a straight line between two points cross a booth? */
 const blocked=(a,b)=>{for(let t=0;t<=1;t+=.04){const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;for(const i of Object.keys(MAP)){const m=MAP[i];if(m.c?x>m.c[0]&&x<m.c[0]+m.c[2]&&y>m.c[1]&&y<m.c[1]+m.c[3]:dist([x,y],m.s)<m.s[2])return true}}return false};
@@ -129,8 +135,8 @@ function drawMap(){
  <text class="n" x="459" y="790" transform="rotate(-90 459 790)" data-max="150" style="font-size:25px">${T.corridor}</text>
  <path d="M704,20H938V96H704ZM1286,20H1436V96H1286Z" fill="#E4F5EA" stroke="none"/><path d="M704,96H938M1286,96H1436" stroke="#B9A2CC" stroke-dasharray="2 11" stroke-width="4"/>
  ${[[820,1],[1362,.82]].map(([x,k])=>`<g transform="translate(${x} 57) scale(${k})"><rect x="-82" y="-22" width="164" height="44" rx="4" fill="#1F7A63" stroke-width="3"/><path d="M-58,10V-9M-66,-2L-58,-10L-50,-2" stroke="#fff" stroke-width="4.500" fill="none"/><text x="14" y="9" class="w" data-max="112" style="font-size:25px">${T.fire}</text></g>`).join('')}
- <path d="${FLOOR}" fill="none" stroke-width="9"/><path d="M118,624V676M1802,276V446" stroke="#FFFAF3" stroke-width="11" stroke-linecap="butt"/>
- <!-- stage --><g transform="translate(45 -62) scale(1 .83)">
+ <path d="${FLOOR}" fill="none" stroke-width="9"/>
+ <!-- stage --><g transform="translate(45 -144) scale(1 1.04)">
  <path d="M893,170H1241V340H893Z" fill="#6B2A7A"/>
  <path d="M893,340H1241L1254,378H880Z" fill="#E0A565"/><path d="M880,378H1254V390H880Z" fill="#B5713F"/>
  <path d="M893,170H941C947,230 930,300 921,340H893ZM1241,170H1193C1187,230 1204,300 1213,340H1241Z" fill="#E5286B"/><path d="M910,172C915,230 908,290 904,338M926,172C931,230 920,290 914,338M1224,172C1219,230 1226,290 1230,338M1208,172C1203,230 1214,290 1220,338" stroke="#B3184F" fill="none"/>
@@ -146,7 +152,7 @@ function drawMap(){
  <text class="w" x="983" y="908" data-max="102" style="font-size:${lang==='zh'?22:21}px">${T.exit[1]}</text><text class="w" x="983" y="933" data-max="102" style="font-size:${lang==='zh'?22:21}px">${T.exit[2]}</text></g>
  <!-- zones -->
  ${AREAS.map(([z,d])=>`<path d="${d}" fill="${ZONE[z].tint}" stroke="${ZONE[z].band}" stroke-width="6"/>`).join('')}
- <path d="M462,384H498M488,374L500,384L488,394" stroke="#2F5FB3" stroke-width="6" fill="none"/>
+ 
   ${[['arena',64,556,-1],['hawker',1856,316,1]].map(([k,x,y,d])=>`<g transform="translate(${x} ${y})">${T[k].map((t,i)=>`<text class="n" y="${i*30}" data-max="98" style="font-size:25px;fill:${INK}">${esc(t)}</text>`).join('')}<path transform="translate(0 ${T[k].length*30+4}) scale(${d} 1)" d="M-32,0H30M14,-15L32,0L14,15" fill="none" stroke="#6531B4" stroke-width="8"/></g>`).join('')}
   </g>
   <g id="booths" stroke="${INK}" stroke-linejoin="round" stroke-linecap="round" stroke-width="3">${ids.map(booth).join('')}</g>

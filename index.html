@@ -76,7 +76,7 @@ function paint(){const T=SCREEN[lang];document.documentElement.lang=htmlLang(lan
 const kx=()=>Math.min(innerWidth/1920,innerHeight/1080);
 const LOW=['redeem','wishing','obstacle']; // booths along the top: their pop-up opens at the bottom
 function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i[0];
- const z={castle:1.08,five:1.42,foosball:.86,wishcard:1.04,register:1.42,info:1.8,jenga:1.75,obstacle:1.55,gallery:.86,gift:1.6,soccer:1.65,photo:1.68,chess:1.65,xiangqi:1.6,badge:1.65,glitter:1.75,quest:1.7,ketupat:1.95,wc:1.9}[k]||1.6,by={foosball:228,wishcard:262,gallery:228,wc:280,glitter:286,quest:284,badge:276}[k]||292;
+ const z={castle:1.08,five:1.42,foosball:.86,wishcard:1.04,register:1.42,info:1.8,inforeg:1.42,courses:1.5,jenga:1.75,obstacle:1.55,gallery:.86,gift:1.6,soccer:1.65,photo:1.68,chess:1.65,xiangqi:1.6,badge:1.65,glitter:1.75,quest:1.7,ketupat:1.95,wc:1.9}[k]||1.6,by={foosball:228,wishcard:262,gallery:228,wc:280,glitter:286,quest:284,badge:276}[k]||292;
  $('#pic').style.background=m.c?m.c[4]:m.s[3];$('#pic').innerHTML=`<svg viewBox="0 0 232 382" aria-hidden="true"><g transform="translate(116 ${by}) scale(${z})" stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${ICON[k]}</g></svg>`;
  $('#zn').innerHTML=zoneChip(open);$('#sub').innerHTML=subLine(open);$('#name').textContent=b.name;$('#about').textContent=b.about;$('#back span').textContent=T.back;
  $('#fact').hidden=!b.fact;if(b.fact){$('#know').textContent=T.know;$('#ft').textContent=b.fact;$('#src').textContent=T.source+b.src}
