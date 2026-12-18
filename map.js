@@ -143,7 +143,7 @@ function drawMap(){
  <path d="M885,160H1249V180C1219,196 1189,196 1158,180C1128,196 1098,196 1067,180C1037,196 1007,196 976,180C946,196 916,196 885,180Z" fill="#FF5B8E"/>
  </g><text class="n" x="1112" y="245" style="font-size:27px;fill:${INK}">${T.stage}</text>
   ${VOIDS.filter(v=>!v[4]).map(hole).join('')}
-  <!-- ServiceSG Centre, behind the bottom row --><path d="M500,910H1638V950H500Z" fill="#FBE6D2" stroke-width="3"/><text class="n" x="1345" y="939" data-max="560" style="font-size:25px;fill:${INK}">${T.ssg}</text>
+  <!-- ServiceSG Centre, behind the bottom row --><path d="M500,910H1638V950H500Z" fill="#FBE6D2" stroke-width="3"/><text class="n" x="1069" y="939" data-max="560" style="font-size:25px;fill:${INK}">${T.ssg}</text>
  <!-- ServiceSG exit: greyed out, and marked as NOT an emergency exit -->
  <g transform="translate(89 -2) scale(.927 .97)"><g stroke="#A9A2B0"><rect x="927" y="782" width="112" height="166" rx="5" fill="#E2DEE6"/></g>
  <g transform="translate(983 819)"><circle r="27" fill="#fff" stroke="none"/><g stroke="#6E6776" stroke-width="5.500" fill="none"><circle cx="5" cy="-14" r="4.500" fill="#6E6776" stroke="none"/><path d="M1,-6L-4,5L5,9L3,18M-4,5L-8,12L-15,12M1,-6L-9,-5L-12,1M2,-5L8,2L14,0"/></g><circle r="27" fill="none" stroke="#C8102E" stroke-width="6.500"/><path d="M-19,-19L19,19" stroke="#C8102E" stroke-width="6.500"/></g>
