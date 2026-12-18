@@ -8,7 +8,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #tv{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font:500 32px/1.35 MapBody,MapBodySC,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
 #bg{position:absolute;inset:0;width:1920px;height:1080px}
 .orc{position:absolute;bottom:0;pointer-events:none}
-#title{position:absolute;left:466px;top:84px;margin:0;font:400 68px/1.04 MapDisplay,MapSerifSC,serif;color:#FFF4F8;white-space:pre;
+#title{position:absolute;left:466px;top:62px;margin:0;font:400 68px/1.04 MapDisplay,MapSerifSC,serif;color:#FFF4F8;white-space:pre;
  text-shadow:2px 0 0 var(--plum),-2px 0 0 var(--plum),0 2px 0 var(--plum),0 -2px 0 var(--plum),2px 2px 0 var(--plum),3px 3px 0 var(--plum),4px 4px 0 var(--plum),5px 5px 0 var(--plum),6px 6px 0 var(--plum),7px 7px 0 var(--plum)}
 .zh #title{font-weight:900}
 #hint span,#qt,#qt2,#back span{display:block}#qt{flex:1;min-width:0}.ta #title{line-height:1.25}.ta #name{line-height:1.2;font-size:calc(40px*var(--k,1))}.ta #about{line-height:1.36}.ta #fact,.ta #qt,.ta #qt2{line-height:1.3}
@@ -17,6 +17,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 #qr{position:absolute;left:1462px;top:14px;width:434px;height:214px;display:flex;align-items:center;gap:16px;padding:6px 16px 6px 6px;background:#FFFAF3;border:5px solid var(--ink);border-radius:8px;box-shadow:0 8px 0 var(--plum)}
 #code{width:192px;height:192px;flex:none}#code svg,#code2 svg{display:block;width:100%;height:100%}[hidden]{display:none!important}
 #qt{font:700 34px/1.12 MapCond,MapCondSC,sans-serif}
+#yuu{position:absolute;left:466px;top:240px;width:226px;height:104px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:4px 10px 4px 4px;background:#FFFAF3;border:5px solid var(--ink);border-radius:8px;box-shadow:0 6px 0 var(--plum)}
+#ycode{width:86px;height:86px;flex:none}#ycode svg{display:block;width:100%;height:100%}
+#yt{flex:1;min-width:0;white-space:pre-line;font:700 25px/1.08 MapCond,MapCondSC,sans-serif}#yt b{font-size:1.25em;color:#B3184F}.ta #yt{line-height:1.2}
 #wrap{position:absolute;inset:0}
 #map{display:block;width:1920px;height:1080px;overflow:visible}
 .keys .booth:focus .mat{stroke:var(--hot);stroke-width:10}
@@ -50,6 +53,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
  <h1 id="title">Event Map</h1>
  <div id="hint"><svg viewBox="-16 -20 36 46" aria-hidden="true"><g fill="#fff" stroke="#3B1046" stroke-width="2.4" stroke-linejoin="round" id="hh"></g></svg><span></span></div>
  <div id="qr"><div id="code"></div><div id="qt"></div></div>
+ <div id="yuu"><div id="ycode"></div><div id="yt"></div></div>
  <div id="wrap"><svg id="map" viewBox="0 0 1920 1080"></svg></div>
  <img class="orc" alt="" style="left:0;width:84px" src="orl.png"><img class="orc" alt="" style="right:0;width:112px" src="orr.png">
  <section id="pop" aria-live="polite">
@@ -78,8 +82,11 @@ function fill(){const b=BOOTHS[open][lang],T=SCREEN[lang],m=MAP[open],k=m.p||m.i
  p.style.transformOrigin=`${m.i[1]-(low?256:768)}px ${m.i[2]-(low?510:12)}px`}
 /* ---------- QR code: follows the booth on screen, and switches to the backup site if the main one stops answering ---------- */
 let site=0;
-function qr(){const T=SCREEN[lang],s=siteBase(),ok=!!s.length;$('#code').hidden=$('#code2').hidden=!ok;$('#qt').textContent=ok?T.scan:T.noqr;$('#qt2').textContent=ok?T.scanTo:'';if(!ok)return;
- const c=qrSVG((s[site]||s[0])+'#'+(open||'map')+'-'+lang);$('#code').innerHTML=$('#code2').innerHTML=c}
+function qr(){const T=SCREEN[lang],s=siteBase(),ok=!!s.length,card=site===0;$('#code').hidden=$('#code2').hidden=!ok;$('#qt').textContent=ok?(card?T.scanCard:T.scan):T.noqr;$('#qt2').textContent=ok?T.scanTo:'';
+ $('#yt').innerHTML=esc(T.yuu).replace(/(10)/,'<b>$1</b>');$('#ycode').innerHTML=yuuQR||(yuuQR=qrSVG(YUU));if(!ok)return;
+ const b=s[site]||s[0];$('#code').innerHTML=qrSVG(b+(card?'#start':'#map-'+lang));$('#code2').innerHTML=qrSVG(b+'#'+(open||'map')+'-'+lang)}
+/* Yuu points (PAssion Cares) QR, from the user's paper stamp card */
+const YUU=(SETTINGS.yuuLink||'https://go.gov.sg/passion-onecomm2026').trim();let yuuQR='';
 const alive=u=>new Promise(ok=>{const i=new Image(),t=setTimeout(()=>ok(false),8000);i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=u+'ok.png?'+Date.now()});
 async function check(){const s=siteBase();if(s.length<2)return;const up=await Promise.all(s.map(alive)),k=up.indexOf(true);if(k>=0&&k!==site){site=k;qr()}}
 setInterval(check,30000);check();
@@ -93,7 +100,7 @@ $('#back').onclick=()=>{const p=open;home();$('#b-'+p).focus({preventScroll:true
 $('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
 /* HTML text that must stay inside its box */
 function fitBox(el,max,size,axis){let z=size;el.style.fontSize=z+'px';while(z>15&&(axis==='h'?el.scrollHeight>max||el.scrollWidth>el.clientWidth:el.scrollWidth>max)){z-=1;el.style.fontSize=z+'px'}}
-function fitAll(){fitBox($('#title'),216,lang==='zh'?84:68);fitBox($('#hint span'),430,33);fitBox($('#qt'),196,34,'h');fitBox($('#qt2'),62,26,'h');fitBox($('#back span'),150,36)}
+function fitAll(){fitBox($('#title'),216,lang==='zh'?74:68);fitBox($('#hint span'),430,33);fitBox($('#qt'),196,34,'h');fitBox($('#yt'),86,25,'h');fitBox($('#qt2'),62,26,'h');fitBox($('#back span'),150,36)}
 afterFonts=()=>{fitAll();if(open)fill()};
 addEventListener('keydown',e=>{document.body.classList.add('keys');const a=document.activeElement;
  if((e.key==='Enter'||e.key===' ')&&a.classList.contains('booth')){e.preventDefault();a.dataset.id===open?home():show(a.dataset.id)}
